@@ -16,6 +16,7 @@ import urllib3
 from ask_sdk_core.skill_builder import SkillBuilder
 
 from configuration import Settings, load_settings
+from custom_handlers import RoomIntentHandler, StartComputerIntentHandler, StartProgramIntentHandler
 from home_assistant import HomeAssistantClient, SESSION_KEY as SESSION_KEY, COMPLETED_KEY as COMPLETED_KEY
 from interceptors import DiagnosticsInterceptor, ResponseDiagnosticsInterceptor, LocalizationInterceptor
 from schemas import HaState as HaState, HaStateError as HaStateError
@@ -70,6 +71,9 @@ for handler in (
     CommandIntentHandler,
     StringIntentHandler,
     SelectIntentHandler,
+    RoomIntentHandler,
+    StartComputerIntentHandler,
+    StartProgramIntentHandler,
     NumericIntentHandler,
     DurationIntentHandler,
     DateTimeIntentHandler,
